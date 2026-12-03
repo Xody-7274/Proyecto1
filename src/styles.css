@@ -49,7 +49,17 @@ app-header {
   --bs-btn-focus-shadow-rgb: 0, 32, 96;
 }
 
-.form-control:focus {
+.form-control:focus,
+.form-select:focus {
   border-color: #002060;
   box-shadow: 0 0 0 0.25rem rgba(0, 32, 96, 0.25);
+}
+
+.pagination {
+  --bs-pagination-color: #002060;
+  --bs-pagination-hover-color: #001540;
+  --bs-pagination-focus-color: #001540;
+  --bs-pagination-active-bg: #002060;
+  --bs-pagination-active-border-color: #002060;
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(0, 32, 96, 0.25);
 }

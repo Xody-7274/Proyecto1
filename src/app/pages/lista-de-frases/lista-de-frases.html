@@ -5,6 +5,10 @@
     </div>
 
     <div class="card-body p-4">
+      @if (errorCarga()) {
+        <div class="alert alert-danger" role="alert">{{ errorCarga() }}</div>
+      }
+
       <div class="d-flex justify-content-between align-items-center mb-3">
         <span class="badge rounded-pill text-bg-primary fs-6">
           {{ listaDeFrases().length }} frases
@@ -23,7 +27,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (laFraseAactual of listaDeFrases(); track laFraseAactual.idFrase) {
+            @for (laFraseAactual of frasesPagina(); track laFraseAactual.idFrase) {
               <tr>
                 <td>
                   <span class="badge rounded-pill text-bg-secondary">{{ laFraseAactual.idFrase }}</span>
@@ -57,6 +61,49 @@
           </tbody>
         </table>
       </div>
+
+      @if (listaDeFrases().length > 0) {
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+          <small class="text-muted">
+            Mostrando {{ rangoDesde() }} a {{ rangoHasta() }} de {{ listaDeFrases().length }}
+          </small>
+
+          @if (totalPaginas() > 1) {
+            <nav aria-label="Paginación de frases">
+              <ul class="pagination pagination-sm flex-wrap mb-0">
+                <li class="page-item" [class.disabled]="paginaActual() === 1">
+                  <button type="button" class="page-link" (click)="irAPagina(paginaActual() - 1)">
+                    Anterior
+                  </button>
+                </li>
+                @for (p of paginas(); track p) {
+                  <li class="page-item" [class.active]="p === paginaActual()">
+                    <button type="button" class="page-link" (click)="irAPagina(p)">{{ p }}</button>
+                  </li>
+                }
+                <li class="page-item" [class.disabled]="paginaActual() === totalPaginas()">
+                  <button type="button" class="page-link" (click)="irAPagina(paginaActual() + 1)">
+                    Siguiente
+                  </button>
+                </li>
+              </ul>
+            </nav>
+          }
+
+          <div class="d-flex align-items-center gap-2">
+            <label for="tamanoPagina" class="form-label small text-muted mb-0">Por página</label>
+            <select
+              id="tamanoPagina"
+              class="form-select form-select-sm w-auto"
+              (change)="cambiarTamano($any($event.target).value)"
+            >
+              @for (n of opcionesTamano; track n) {
+                <option [value]="n" [selected]="n === tamanoPagina()">{{ n }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      }
     </div>
   </div>
 </div>
