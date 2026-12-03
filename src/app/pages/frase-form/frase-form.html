@@ -1,14 +1,14 @@
 <div class="mb-3"></div>
-<div class="class container">
-  <div class="class card border-info">
+<div class="container">
+  <div class="card border-info">
     <div class="card-header text-center text-primary">
       <h1 class="card-title">
         {{ titulo }}
       </h1>
     </div>
-    <div class="class card-body text-primary">
+    <div class="card-body text-primary">
       <form>
-        @if (laFrase().idFrase !== null && laFrase().idFrase == 0) {
+        @if (laFrase().idFrase !== null && laFrase().idFrase !== 0) {
           <div class="mb-3">
             <label for="idFrase" class="form-label">ID de la Frase</label>
             <input
@@ -17,8 +17,8 @@
               id="idFrase"
               name="idFrase"
               [(ngModel)]="laFrase().idFrase"
-              readonly="readonly"
-              disabled="disabled"
+              readonly
+              disabled
             />
           </div>
         }

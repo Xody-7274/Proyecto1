@@ -2,40 +2,50 @@
 <div class="container">
   <div class="card border-success">
     <div class="card-header text-center text-primary">
-      <h1 class="card-tittle">
+      <h1 class="card-title">
         {{ titulo }}
       </h1>
     </div>
     <div class="card-body text-primary">
-      <table class="table table-stripped">
+      <table class="table table-striped table-hover align-middle">
         <thead>
           <tr>
             <th>ID</th>
             <th>Texto de la Frase</th>
             <th>Autor de la Frase</th>
-            <th colspan="2">Acciones</th>
-            </tr>
+            <th colspan="2" class="text-center">Acciones</th>
+          </tr>
         </thead>
         <tbody>
           @for (laFraseAactual of listaDeFrases(); track laFraseAactual.idFrase) {
-          <tr>
-            <td>{{ laFraseAactual.idFrase }}</td>
-            <td>{{ laFraseAactual.textoFrase }}</td>
-            <td>{{ laFraseAactual.autorFrase }}</td>
-            <td>
-              <button class="btn-outline-danger" (click)="eliminarFrase(laFraseAactual)">Eliminar</button>
-            </td>
-            <td>
-              <button class="btn-outline-success"
-              [routerLink]="['/fraseForm', laFraseAactual.idFrase]">Actualizar</button>
-            </td>
-          </tr>
-        }
-        @empty {
-          <tr>
-            <td colspan="5">No existen datos a mostrar</td>
-          </tr>
-        }
+            <tr>
+              <td>{{ laFraseAactual.idFrase }}</td>
+              <td>{{ laFraseAactual.textoFrase }}</td>
+              <td>{{ laFraseAactual.autorFrase }}</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  (click)="eliminarFrase(laFraseAactual)"
+                >
+                  Eliminar
+                </button>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-success btn-sm"
+                  [routerLink]="['/fraseForm', laFraseAactual.idFrase]"
+                >
+                  Actualizar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="text-center">No existen datos a mostrar</td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
