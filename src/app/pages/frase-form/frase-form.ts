@@ -2,11 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { Frase } from '../../models/frase';
 import { FormsModule } from '@angular/forms';
 import { FraseService } from '../../service/frase-service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   selector: 'app-frase-form',
   styleUrl: './frase-form.css',
   templateUrl: './frase-form.html',

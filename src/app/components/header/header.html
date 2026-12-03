@@ -1,6 +1,6 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light rounded">
-  <div class="container-fluid">
-    <a class="navbar-brand fw-semibold" routerLink="/home">Proyecto 1</a>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top app-navbar shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/home">🌟 Proyecto 1</a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
       data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
@@ -9,19 +9,19 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
+      <ul class="navbar-nav ms-auto gap-lg-1">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/home" routerLinkActive="active">Home</a>
+          <a class="nav-link" routerLink="/home" routerLinkActive="active">🏠 Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/conversor" routerLinkActive="active">Conversor</a>
+          <a class="nav-link" routerLink="/conversor" routerLinkActive="active">🌡️ Conversor</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/listado" routerLinkActive="active">Listado de Frases</a>
+          <a class="nav-link" routerLink="/listado" routerLinkActive="active">📜 Listado de Frases</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/fraseForm" routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }">Frase Form</a>
+            [routerLinkActiveOptions]="{ exact: true }">✍️ Frase Form</a>
         </li>
       </ul>
     </div>

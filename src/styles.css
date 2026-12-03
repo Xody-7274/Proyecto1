@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --app-gradient: linear-gradient(135deg, #0d6efd, #6f42c1);
+}
+
+body {
+  background: #f4f6fb;
+}
+
+/* Footer siempre al fondo de la ventana */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Tarjeta principal de cada página */
+.app-card {
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0.5rem 1.5rem rgba(13, 110, 253, 0.12);
+}
+
+.app-card-header {
+  background: var(--app-gradient);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.app-card-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}

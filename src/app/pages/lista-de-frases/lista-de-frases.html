@@ -1,53 +1,62 @@
-<div class="mb-3"></div>
 <div class="container">
-  <div class="card border-success">
-    <div class="card-header text-center text-primary">
-      <h1 class="card-title">
-        {{ titulo }}
-      </h1>
+  <div class="card app-card">
+    <div class="app-card-header">
+      <h1>📜 {{ titulo }}</h1>
     </div>
-    <div class="card-body text-primary">
-      <table class="table table-striped table-hover align-middle">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Texto de la Frase</th>
-            <th>Autor de la Frase</th>
-            <th colspan="2" class="text-center">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (laFraseAactual of listaDeFrases(); track laFraseAactual.idFrase) {
+
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="badge rounded-pill text-bg-primary fs-6">
+          {{ listaDeFrases().length }} frases
+        </span>
+        <a class="btn btn-primary" routerLink="/fraseForm">➕ Nueva frase</a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="table-light">
             <tr>
-              <td>{{ laFraseAactual.idFrase }}</td>
-              <td>{{ laFraseAactual.textoFrase }}</td>
-              <td>{{ laFraseAactual.autorFrase }}</td>
-              <td>
-                <button
-                  type="button"
-                  class="btn btn-outline-danger btn-sm"
-                  (click)="eliminarFrase(laFraseAactual)"
-                >
-                  Eliminar
-                </button>
-              </td>
-              <td>
-                <button
-                  type="button"
-                  class="btn btn-outline-success btn-sm"
-                  [routerLink]="['/fraseForm', laFraseAactual.idFrase]"
-                >
-                  Actualizar
-                </button>
-              </td>
+              <th>ID</th>
+              <th>Frase</th>
+              <th>Autor</th>
+              <th class="text-center">Acciones</th>
             </tr>
-          } @empty {
-            <tr>
-              <td colspan="5" class="text-center">No existen datos a mostrar</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (laFraseAactual of listaDeFrases(); track laFraseAactual.idFrase) {
+              <tr>
+                <td>
+                  <span class="badge rounded-pill text-bg-secondary">{{ laFraseAactual.idFrase }}</span>
+                </td>
+                <td class="fst-italic">“{{ laFraseAactual.textoFrase }}”</td>
+                <td class="fw-semibold text-secondary">— {{ laFraseAactual.autorFrase }}</td>
+                <td class="text-center text-nowrap">
+                  <button
+                    type="button"
+                    class="btn btn-outline-success btn-sm me-1"
+                    [routerLink]="['/fraseForm', laFraseAactual.idFrase]"
+                  >
+                    ✏️ Actualizar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm"
+                    (click)="eliminarFrase(laFraseAactual)"
+                  >
+                    🗑️ Eliminar
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="text-center text-muted py-4">
+                  No existen datos a mostrar
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>
