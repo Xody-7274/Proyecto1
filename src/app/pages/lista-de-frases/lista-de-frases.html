@@ -1,0 +1,43 @@
+<div class="mb-3"></div>
+<div class="container">
+  <div class="card border-success">
+    <div class="card-header text-center text-primary">
+      <h1 class="card-tittle">
+        {{ titulo }}
+      </h1>
+    </div>
+    <div class="card-body text-primary">
+      <table class="table table-stripped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Texto de la Frase</th>
+            <th>Autor de la Frase</th>
+            <th colspan="2">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+          @for (laFraseAactual of listaDeFrases(); track laFraseAactual.idFrase) {
+          <tr>
+            <td>{{ laFraseAactual.idFrase }}</td>
+            <td>{{ laFraseAactual.textoFrase }}</td>
+            <td>{{ laFraseAactual.autorFrase }}</td>
+            <td>
+              <button class="btn-outline-danger" (click)="eliminarFrase(laFraseAactual)">Eliminar</button>
+            </td>
+            <td>
+              <button class="btn-outline-success"
+              [routerLink]="['/fraseForm', laFraseAactual.idFrase]">Actualizar</button>
+            </td>
+          </tr>
+        }
+        @empty {
+          <tr>
+            <td colspan="5">No existen datos a mostrar</td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="mb-3"></div>
+<div class="container">
+  <div class="card border-success">
+    <div class="card-header text-primary">
+      <h1 class="card-title">
+        {{ titulo }}
+      </h1>
+    </div>
+    <div class="card-body text-primary">
+      <form>
+        <div class="mb-3">
+          <label for="numeroUno" class="form-label">Número Uno</label>
+          <input
+            type="number"
+            name="numeroUno"
+            id="txtNumero"
+            step="1"
+            min="1"
+            max="100"
+            required
+            class="form-control"
+            [(ngModel)]="numeroUno"
+          />
+        </div>
+        <button class="form-control" (click)="convertirFahrenheitACelsius()">Calcular</button>
+      </form>
+    </div>
+    <div class="card-footer text-center text-success">
+      {{ resultado }}
+    </div>
+  </div>
+
+</div>
