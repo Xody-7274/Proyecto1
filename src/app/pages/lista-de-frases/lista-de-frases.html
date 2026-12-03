@@ -1,7 +1,7 @@
 <div class="container">
-  <div class="card app-card">
-    <div class="app-card-header">
-      <h1>📜 {{ titulo }}</h1>
+  <div class="card border-0 shadow rounded-4 overflow-hidden">
+    <div class="card-header bg-primary text-white text-center py-3">
+      <h1 class="h3 mb-0">{{ titulo }}</h1>
     </div>
 
     <div class="card-body p-4">
@@ -9,7 +9,7 @@
         <span class="badge rounded-pill text-bg-primary fs-6">
           {{ listaDeFrases().length }} frases
         </span>
-        <a class="btn btn-primary" routerLink="/fraseForm">➕ Nueva frase</a>
+        <a class="btn btn-primary" routerLink="/fraseForm">Nueva frase</a>
       </div>
 
       <div class="table-responsive">
@@ -29,21 +29,21 @@
                   <span class="badge rounded-pill text-bg-secondary">{{ laFraseAactual.idFrase }}</span>
                 </td>
                 <td class="fst-italic">“{{ laFraseAactual.textoFrase }}”</td>
-                <td class="fw-semibold text-secondary">— {{ laFraseAactual.autorFrase }}</td>
+                <td class="fw-semibold text-primary">— {{ laFraseAactual.autorFrase }}</td>
                 <td class="text-center text-nowrap">
                   <button
                     type="button"
-                    class="btn btn-outline-success btn-sm me-1"
+                    class="btn btn-outline-primary btn-sm me-1"
                     [routerLink]="['/fraseForm', laFraseAactual.idFrase]"
                   >
-                    ✏️ Actualizar
+                    Actualizar
                   </button>
                   <button
                     type="button"
                     class="btn btn-outline-danger btn-sm"
                     (click)="eliminarFrase(laFraseAactual)"
                   >
-                    🗑️ Eliminar
+                    Eliminar
                   </button>
                 </td>
               </tr>

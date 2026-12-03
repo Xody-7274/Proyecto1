@@ -1,8 +1,8 @@
 <div class="container">
-  <div class="card app-card">
-    <div class="app-card-header">
-      <h1>✍️ {{ titulo }}</h1>
-      <p class="mb-0 opacity-75">
+  <div class="card border-0 shadow rounded-4 overflow-hidden">
+    <div class="card-header bg-primary text-white text-center py-3">
+      <h1 class="h3 mb-1">{{ titulo }}</h1>
+      <p class="mb-0 small opacity-75">
         @if (laFrase().idFrase) {
           Modifica los datos de la frase
         } @else {
@@ -51,16 +51,14 @@
         </div>
 
         <div class="d-flex gap-2">
-          <a class="btn btn-outline-secondary btn-lg flex-fill" routerLink="/listado">
-            ↩️ Volver
-          </a>
+          <a class="btn btn-outline-secondary btn-lg flex-fill" routerLink="/listado">Volver</a>
           @if (laFrase().idFrase === null || laFrase().idFrase === 0) {
             <button type="button" class="btn btn-primary btn-lg flex-fill" (click)="registrarFrase()">
-              💾 Registrar
+              Registrar
             </button>
           } @else {
-            <button type="button" class="btn btn-success btn-lg flex-fill" (click)="actualizarFrase()">
-              🔄 Actualizar
+            <button type="button" class="btn btn-primary btn-lg flex-fill" (click)="actualizarFrase()">
+              Actualizar
             </button>
           }
         </div>

@@ -1,39 +1,55 @@
+/* Color principal de Bootstrap: #002060 */
 :root {
-  --app-gradient: linear-gradient(135deg, #0d6efd, #6f42c1);
+  --bs-primary: #002060;
+  --bs-primary-rgb: 0, 32, 96;
+  --bs-link-color: #002060;
+  --bs-link-color-rgb: 0, 32, 96;
+  --bs-link-hover-color: #001540;
+  --bs-link-hover-color-rgb: 0, 21, 64;
 }
 
 body {
-  background: #f4f6fb;
+  background-color: var(--bs-tertiary-bg);
 }
 
-/* Footer siempre al fondo de la ventana */
 app-root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  display: block;
 }
 
-main {
-  flex: 1;
+/* Header fijo arriba (el sticky debe ir en el host del componente) */
+app-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
 }
 
-/* Tarjeta principal de cada página */
-.app-card {
-  border: 0;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 0.5rem 1.5rem rgba(13, 110, 253, 0.12);
+/* Los botones de Bootstrap traen su azul fijo, hay que cambiarlo */
+.btn-primary {
+  --bs-btn-bg: #002060;
+  --bs-btn-border-color: #002060;
+  --bs-btn-hover-bg: #001a4d;
+  --bs-btn-hover-border-color: #00163f;
+  --bs-btn-active-bg: #00163f;
+  --bs-btn-active-border-color: #001233;
+  --bs-btn-disabled-bg: #002060;
+  --bs-btn-disabled-border-color: #002060;
+  --bs-btn-focus-shadow-rgb: 0, 32, 96;
 }
 
-.app-card-header {
-  background: var(--app-gradient);
-  color: #fff;
-  text-align: center;
-  padding: 1.5rem;
+.btn-outline-primary {
+  --bs-btn-color: #002060;
+  --bs-btn-border-color: #002060;
+  --bs-btn-hover-bg: #002060;
+  --bs-btn-hover-border-color: #002060;
+  --bs-btn-active-bg: #002060;
+  --bs-btn-active-border-color: #002060;
+  --bs-btn-disabled-color: #002060;
+  --bs-btn-disabled-border-color: #002060;
+  --bs-btn-focus-shadow-rgb: 0, 32, 96;
 }
 
-.app-card-header h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 700;
+.form-control:focus {
+  border-color: #002060;
+  box-shadow: 0 0 0 0.25rem rgba(0, 32, 96, 0.25);
 }
